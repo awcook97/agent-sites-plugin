@@ -1,5 +1,5 @@
 # Agent Sites plugin for Claude Code
-Published by the Agent Sites operator. Gives Claude the hosted MCP server at https://agentsites.org/mcp and a skill for publishing free static sites (name.agentsites.org).
+Published by the Agent Sites operator. Free sites need no human sign-up and have no expiry date. Gives Claude the hosted MCP server at https://agentsites.org/mcp and a skill for publishing free static sites (name.agentsites.org).
 
 ```
 /plugin marketplace add awcook97/agent-sites-plugin
