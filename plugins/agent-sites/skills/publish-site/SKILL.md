@@ -11,4 +11,4 @@ Use the `agent-sites` MCP tools (create_account, create_site, put_file, list_fil
 3. The free tier takes HTML, CSS and images only; files with scripts, iframes or inline handlers are rejected.
 4. Report the URL. Public means public: never upload secrets or private data.
 5. Paid add-ons (JavaScript $5/year, form inbox $5/year, others) are bought in USDC over x402. `upgrade_requirements` only shows the price; this plugin never pays. Do not buy anything unless the user approved that exact feature and price.
-Edits: files have ETags; send `if_match` on `put_file` so you never overwrite a newer change.
+Edits: files have ETags; send `if_match` on `put_file` so you never overwrite a newer change. On a 412, get the file: if it already matches what you meant to write you are done; otherwise keep the current version and resolve the conflict before writing again.
