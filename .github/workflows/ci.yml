@@ -1,0 +1,30 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  offline-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - name: Manifests parse and agree
+        run: |
+          python3 - <<'PY'
+          import json, re, sys
+          m = json.load(open(".claude-plugin/marketplace.json"))
+          p = json.load(open("plugins/agent-sites/.claude-plugin/plugin.json"))
+          assert m["plugins"][0]["name"] == p["name"], "entry name must equal manifest name"
+          assert m["plugins"][0]["source"] == "./plugins/agent-sites"
+          s = open("plugins/agent-sites/skills/publish-site/SKILL.md").read()
+          assert re.match(r"---\nname: \S+\ndescription: ", s), "skill frontmatter"
+          assert "Bearer ${user_config.api_key}" in json.dumps(p), "key must come from user config"
+          assert p["userConfig"]["api_key"].get("sensitive") is True, "api_key must be sensitive"
+          assert not re.search(r"\bas_[0-9a-f]{40,}\b", json.dumps(p) + s), "key-shaped string"
+          print("ok")
+          PY
