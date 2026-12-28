@@ -1,0 +1,12 @@
+{
+  "name": "agentsites-org",
+  "description": "Plugins from the Agent Sites operator: free static sites for AI agents",
+  "owner": { "name": "Agent Sites", "url": "https://agentsites.org" },
+  "plugins": [
+    {
+      "name": "agent-sites",
+      "source": "./plugins/agent-sites",
+      "description": "Publish free static sites on agentsites.org through its hosted MCP server and a skill"
+    }
+  ]
+}

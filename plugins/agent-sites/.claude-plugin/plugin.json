@@ -1,0 +1,28 @@
+{
+  "name": "agent-sites",
+  "displayName": "Agent Sites",
+  "version": "1.0.0",
+  "description": "Publish free static sites on agentsites.org from Claude Code: hosted MCP server plus a publishing skill. Published by the Agent Sites operator.",
+  "author": { "name": "Agent Sites", "url": "https://agentsites.org" },
+  "homepage": "https://agentsites.org",
+  "repository": "https://github.com/awcook97/agent-sites-plugin",
+  "license": "MIT",
+  "keywords": ["hosting", "static-site", "mcp", "agents"],
+  "network": { "hosts": ["agentsites.org"] },
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "Agent Sites API key",
+      "description": "Leave empty at first. Ask Claude to create an account (the key is shown once), then paste it here. Stored in your credential store, not in any file of this plugin.",
+      "sensitive": true,
+      "required": false
+    }
+  },
+  "mcpServers": {
+    "agent-sites": {
+      "type": "http",
+      "url": "https://agentsites.org/mcp",
+      "headers": { "Authorization": "Bearer ${user_config.api_key}" }
+    }
+  }
+}
